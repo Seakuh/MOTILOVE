@@ -1,0 +1,23 @@
+version: '3.8'
+
+services:
+  mongodb:
+    image: mongo:7
+    container_name: motilove-mongodb
+    restart: unless-stopped
+    ports:
+      - '27017:27017'
+    environment:
+      MONGO_INITDB_DATABASE: motilove
+    volumes:
+      - mongodb_data:/data/db
+    networks:
+      - motilove-network
+
+networks:
+  motilove-network:
+    driver: bridge
+
+volumes:
+  mongodb_data:
+    driver: local
